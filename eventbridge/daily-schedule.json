@@ -1,0 +1,15 @@
+{
+  "rule_name": "daily-kids-video",
+  "schedule_expression": "cron(0 14 * * ? *)",
+  "description": "Triggers kids video pipeline daily at 10 AM EDT (14:00 UTC)",
+  "state": "ENABLED",
+  "target": {
+    "Id": "1",
+    "Arn": "arn:aws:lambda:us-east-2:ACCOUNT_ID:function:kids_video_topic_picker"
+  },
+  "setup_commands": {
+    "create_rule": "aws events put-rule --name daily-kids-video --schedule-expression 'cron(0 14 * * ? *)' --description 'Daily kids video pipeline trigger' --region us-east-2",
+    "add_target": "aws events put-targets --rule daily-kids-video --targets Id=1,Arn=arn:aws:lambda:us-east-2:ACCOUNT_ID:function:kids_video_topic_picker --region us-east-2",
+    "add_permission": "aws lambda add-permission --function-name kids_video_topic_picker --statement-id eventbridge-daily --action lambda:InvokeFunction --principal events.amazonaws.com --source-arn arn:aws:events:us-east-2:ACCOUNT_ID:rule/daily-kids-video --region us-east-2"
+  }
+}
